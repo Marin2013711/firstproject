@@ -39,6 +39,7 @@ public class skeleton : MonoBehaviour
         {
             agent.SetDestination(player.position);
             skeletonAnimator.SetBool("Walk", true);
+            Debug.Log("Преследуем Игрока");
         }
         else if (distance <= agent.stoppingDistance && TimerShot <= 0f)
         {
