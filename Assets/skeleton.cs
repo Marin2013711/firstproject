@@ -18,6 +18,8 @@ public class skeleton : MonoBehaviour
     public int health = 3;
     public GameObject Explosion;
     public Slider SliderSkeleton;
+    private int age = 12;
+    public GameObject slider;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +30,8 @@ public class skeleton : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log("TimerShot " + TimerShot);
+        Debug.Log("Возраст Марка " + age);
         if (TimerShot > 0)
         {
             //Time.deltaTime = Время одного кадра
@@ -40,13 +44,13 @@ public class skeleton : MonoBehaviour
             agent.SetDestination(player.position);
             skeletonAnimator.SetBool("Walk", true);
         }
-        else if (distance <= agent.stoppingDistance && TimerShot <= 0f)
+        else if (distance <= agent.stoppingDistance + 2 && TimerShot <= 0f)
         {
             Debug.Log("FireStrart");
             FireBall.SetActive(true);
             skeletonAnimator.SetTrigger("Attack");
             skeletonAnimator.SetBool("Walk", false);
-            TimerShot = 2f;
+            TimerShot = 10f;
         }
         else
         {
@@ -77,7 +81,8 @@ public class skeleton : MonoBehaviour
         if (health == 0)
         {
             Explosion.SetActive(true);
-            Destroy(gameObject,0.7f);
+            Destroy(gameObject, 0.7f);
+            Destroy(slider);
         }
     }
 }
