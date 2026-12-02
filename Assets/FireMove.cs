@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEngine.UI;
 
 public class FireMove : MonoBehaviour
@@ -20,7 +20,7 @@ public class FireMove : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (DestroyTimer == 2)
+        if (DestroyTimer >= 2)
         {
             FixedTarget = target.position;
         }
@@ -48,6 +48,68 @@ public class FireMove : MonoBehaviour
             {
                 GameOver.SetActive(true);
             }
+        }
+    }
+}*/
+using UnityEngine;
+using UnityEngine.UI;
+
+public class FireMove : MonoBehaviour
+{
+    public float speed = 5f;
+    public Transform target; // Игрок
+    public Slider HPslider;
+    public GameObject GameOver;
+
+    // Время жизни снаряда в полете, если он ни во что не врезался
+    private float lifeTime = 2f;
+    private Vector3 fixedTarget;
+
+    // OnEnable вызывается каждый раз, когда скелет делает FireBall.SetActive(true)
+    void OnEnable()
+    {
+        fixedTarget = target.position;
+        lifeTime = 2f; // Сбрасываем таймер жизни при каждом новом выстреле
+    }
+
+    void Update()
+    {
+        // Двигаем снаряд к цели
+        transform.position = Vector3.MoveTowards(transform.position, fixedTarget, speed * Time.deltaTime);
+
+        // Уменьшаем время жизни
+        lifeTime -= Time.deltaTime;
+
+        // Если снаряд летел 2 секунды и ни во что не врезался, выключаем его
+        if (lifeTime <= 0f)
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Столкновение с игроком");
+
+            // Наносим урон
+            Health.health -= 10;
+            Debug.Log("Health: " + Health.health);
+
+            if (HPslider != null)
+            {
+                HPslider.value = Health.health;
+            }
+
+            if (Health.health <= 0f && GameOver != null)
+            {
+                GameOver.SetActive(true);
+                Time.timeScale = 0f; // Часто нужно поставить паузу при Game Over
+            }
+
+            // ВАЖНО: Выключаем снаряд при попадании, чтобы он исчез и перестал двигаться
+            gameObject.SetActive(false);
         }
     }
 }
