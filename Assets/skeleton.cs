@@ -134,6 +134,7 @@ public class skeleton : MonoBehaviour
         {
             agent.SetDestination(player.position);
             skeletonAnimator.SetBool("Walk", true);
+            transform.LookAt(player);
         }
         // 3. Логика АТАКИ (стрельбы)
         else if (distance <= agent.stoppingDistance + 1f && TimerShot <= 0f)
