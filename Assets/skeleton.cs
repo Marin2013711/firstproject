@@ -139,6 +139,7 @@ public class skeleton : MonoBehaviour
         // 3. Логика АТАКИ (стрельбы)
         else if (distance <= agent.stoppingDistance + 1f && TimerShot <= 0f)
         {
+            transform.LookAt(player);
             Debug.Log("FireStart");
 
             // ВАЖНО: Сначала возвращаем снаряд к скелету, пока он невидим
@@ -156,6 +157,7 @@ public class skeleton : MonoBehaviour
         // 4. Логика блуждания, если игрок далеко
         else
         {
+            transform.LookAt(player);
             skeletonAnimator.SetBool("Walk", true);
             changeDirectionTimer -= Time.deltaTime;
             if (changeDirectionTimer <= 0f)
