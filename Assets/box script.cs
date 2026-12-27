@@ -4,6 +4,7 @@ public class boxscript : MonoBehaviour
 {
     public GameObject Gun;
     private StartBullet startbullet;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
